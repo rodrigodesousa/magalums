@@ -33,4 +33,11 @@ public class NotificationController {
 
         return ResponseEntity.ok(notification.get());
     }
+
+    @DeleteMapping("/{notificationId}")
+    public ResponseEntity<Void> cancelNotification(@PathVariable Long notificationId) {
+        notificationService.cancelNotification(notificationId);
+
+        return ResponseEntity.noContent().build();
+    }
 }
